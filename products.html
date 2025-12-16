@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>المنتجات</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <h2>إدارة المنتجات</h2>
+  <div>
+    <input type="text" id="productName" placeholder="اسم المنتج">
+    <input type="number" id="productPrice" placeholder="السعر">
+    <input type="number" id="productInstallments" placeholder="عدد الأقساط">
+    <button onclick="addProduct(document.getElementById('productName').value, parseFloat(document.getElementById('productPrice').value), parseInt(document.getElementById('productInstallments').value)).then(loadProducts)">إضافة منتج</button>
+  </div>
+  <h3>قائمة المنتجات</h3>
+  <table id="productsTable"><tr><th>الاسم</th><th>السعر</th><th>عدد الأقساط</th></tr></table>
+
+  <script type="module">
+    import { getProducts } from './app.js';
+    async function loadProducts() {
+      const table = document.getElementById('productsTable');
+      table.innerHTML = "<tr><th>الاسم</th><th>السعر</th><th>عدد الأقساط</th></tr>";
+      const products = await getProducts();
+      products.forEach(p => {
+        const row = table.insertRow();
+        row.insertCell(0).innerText = p.name;
+        row.insertCell(1).innerText = p.price;
+        row.insertCell(2).innerText = p.installments;
+      });
+    }
+    loadProducts();
+  </script>
+</body>
+</html>

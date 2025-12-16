@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>العملاء</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <h2>إدارة العملاء</h2>
+  <div>
+    <input type="text" id="clientName" placeholder="اسم العميل">
+    <input type="text" id="clientPhone" placeholder="رقم الهاتف">
+    <input type="text" id="clientAddress" placeholder="العنوان">
+    <button onclick="addClient(document.getElementById('clientName').value, document.getElementById('clientPhone').value, document.getElementById('clientAddress').value).then(loadClients)">إضافة عميل</button>
+  </div>
+  <h3>قائمة العملاء</h3>
+  <table id="clientsTable"><tr><th>الاسم</th><th>الهاتف</th><th>العنوان</th></tr></table>
+
+  <script type="module">
+    import { getClients } from './app.js';
+    async function loadClients() {
+      const table = document.getElementById('clientsTable');
+      table.innerHTML = "<tr><th>الاسم</th><th>الهاتف</th><th>العنوان</th></tr>";
+      const clients = await getClients();
+      clients.forEach(c => {
+        const row = table.insertRow();
+        row.insertCell(0).innerText = c.name;
+        row.insertCell(1).innerText = c.phone;
+        row.insertCell(2).innerText = c.address;
+      });
+    }
+    loadClients();
+  </script>
+</body>
+</html>

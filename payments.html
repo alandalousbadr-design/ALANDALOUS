@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>الأقساط</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <h2>تسجيل الأقساط</h2>
+  <div>
+    <input type="text" id="paymentClientId" placeholder="معرف العميل">
+    <input type="number" id="paymentAmount" placeholder="المبلغ">
+    <input type="date" id="paymentDueDate">
+    <button onclick="addPayment(document.getElementById('paymentClientId').value, parseFloat(document.getElementById('paymentAmount').value), document.getElementById('paymentDueDate').value).then(loadPayments)">إضافة قسط</button>
+  </div>
+  <h3>قائمة الأقساط</h3>
+  <table id="paymentsTable"><tr><th>معرف العميل</th><th>المبلغ</th><th>تاريخ الاستحقاق</th><th>الحالة</th></tr></table>
+
+  <script type="module">
+    import { getPayments } from './app.js';
+    async function loadPayments() {
+      const table = document.getElementById('paymentsTable');
+      table.innerHTML = "<tr><th>معرف العميل</th><th>المبلغ</th><th>تاريخ الاستحقاق</th><th>الحالة</th></tr>";
+      const payments = await getPayments();
+      payments.forEach(p => {
+        const row = table.insertRow();
+        row.insertCell(0).innerText = p.clientId;
+        row.insertCell(1).innerText = p.amount;
+        row.insertCell(2).innerText = p.dueDate;
+        row.insertCell(3).innerText = p.status;
+      });
+    }
+    loadPayments();
+  </script>
+</body>
+</html>
